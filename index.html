@@ -7,178 +7,204 @@
 
 <style>
 body {
-    margin: 0;
+    margin:0;
     font-family: Arial, sans-serif;
-    background: #111;
-    color: white;
+    background:#0f172a;
+    color:#fff;
 }
 
 header {
-    background: #000;
-    padding: 15px;
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
+    background:#020617;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
 }
 
 nav {
-    display: flex;
-    justify-content: space-around;
-    background: #222;
+    display:flex;
+    justify-content:space-around;
+    background:#020617;
 }
 
 nav button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    background: #222;
-    color: white;
-    font-size: 16px;
+    flex:1;
+    padding:12px;
+    background:none;
+    border:none;
+    color:white;
+    font-size:14px;
 }
 
 nav button.active {
-    background: #ff9800;
+    background:#1e293b;
 }
 
 .container {
-    padding: 10px;
+    padding:10px;
 }
 
 .card {
-    background: #1e1e1e;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    overflow: hidden;
-    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    background:#1e293b;
+    border-radius:12px;
+    margin-bottom:15px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
 }
 
 .card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
+    width:100%;
+    height:180px;
+    object-fit:cover;
 }
 
 .card-content {
-    padding: 10px;
+    padding:10px;
 }
 
 button.add {
-    background: #4CAF50;
-    border: none;
-    padding: 10px;
-    width: 100%;
-    color: white;
-    border-radius: 8px;
-    margin-top: 10px;
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    border-radius:8px;
+    margin-top:10px;
 }
 
 button.remove {
-    background: red;
-    border: none;
-    padding: 10px;
-    width: 100%;
-    color: white;
-    border-radius: 8px;
-    margin-top: 10px;
+    background:#ef4444;
+}
+
+input {
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    border:none;
 }
 </style>
 </head>
 
 <body>
 
-<header>Barman Pro 🍸</header>
+<header>🍸 Barman Pro</header>
 
 <nav>
-    <button class="active" onclick="showTab('drinks')">Drinks</button>
+    <button onclick="showTab('drinks')" class="active">Drinks</button>
     <button onclick="showTab('menu')">Menu do Dia</button>
 </nav>
 
-<div id="drinks" class="container"></div>
-<div id="menu" class="container" style="display:none;"></div>
+<div class="container" id="drinksTab">
+<input type="text" placeholder="Buscar drink..." onkeyup="searchDrink(this.value)">
+
+<div id="drinksList"></div>
+</div>
+
+<div class="container" id="menuTab" style="display:none;">
+<h3>🍹 Menu do Dia</h3>
+<div id="menuList"></div>
+</div>
 
 <script>
+
 const drinks = [
 {
-name: "Caipirinha",
-img: "https://source.unsplash.com/400x300/?caipirinha",
-recipe: "50ml cachaça\n1 limão\n2 colheres açúcar\ngelo"
+name:"Caipirinha",
+img:"https://images.unsplash.com/photo-1582571352031-8c1c6e1c3b5f",
+recipe:"50ml cachaça, 1 limão, 2 colheres açúcar, gelo"
 },
 {
-name: "Mojito",
-img: "https://source.unsplash.com/400x300/?mojito",
-recipe: "50ml rum branco\nhortelã\n25ml limão\n2 colheres açúcar\nágua com gás"
+name:"Mojito",
+img:"https://images.unsplash.com/photo-1582450871972-ab5ca641643d",
+recipe:"50ml rum branco, hortelã, 25ml limão, açúcar, água com gás"
 },
 {
-name: "Gin Tônica",
-img: "https://source.unsplash.com/400x300/?gin-tonic",
-recipe: "50ml gin\nágua tônica\nbotânicos"
+name:"Gin Tônica",
+img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+recipe:"50ml gin, água tônica, limão ou especiarias"
 },
 {
-name: "Negroni",
-img: "https://source.unsplash.com/400x300/?negroni",
-recipe: "30ml gin\n30ml campari\n30ml vermute"
+name:"Negroni",
+img:"https://images.unsplash.com/photo-1613145993487-c1f4b36a2a4c",
+recipe:"30ml gin, 30ml Campari, 30ml vermute tinto"
 },
 {
-name: "Old Fashioned",
-img: "https://source.unsplash.com/400x300/?old-fashioned-cocktail",
-recipe: "50ml whisky\n1 açúcar\n2 dashes bitters"
+name:"Dry Martini",
+img:"https://images.unsplash.com/photo-1582571352031-8c1c6e1c3b5f",
+recipe:"60ml gin, 10ml vermute seco, azeitona"
 },
 {
-name: "Dry Martini",
-img: "https://source.unsplash.com/400x300/?martini",
-recipe: "60ml gin\n10ml vermute seco"
+name:"Margarita",
+img:"https://images.unsplash.com/photo-1582450871972-ab5ca641643d",
+recipe:"50ml tequila, 25ml licor de laranja, 25ml limão"
 },
 {
-name: "Margarita",
-img: "https://source.unsplash.com/400x300/?margarita",
-recipe: "50ml tequila\n25ml limão\n20ml licor de laranja"
+name:"Sex on the Beach",
+img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+recipe:"40ml vodka, 20ml licor pêssego, suco laranja, grenadine"
 },
 {
-name: "Sex on the Beach",
-img: "https://source.unsplash.com/400x300/?cocktail",
-recipe: "40ml vodka\n20ml licor pêssego\nsuco laranja\ngrenadine"
+name:"Piña Colada",
+img:"https://images.unsplash.com/photo-1613145993487-c1f4b36a2a4c",
+recipe:"50ml rum, leite de coco, suco abacaxi"
 },
 {
-name: "Piña Colada",
-img: "https://source.unsplash.com/400x300/?pina-colada",
-recipe: "50ml rum\n100ml abacaxi\n50ml leite coco"
+name:"Whiskey Sour",
+img:"https://images.unsplash.com/photo-1582571352031-8c1c6e1c3b5f",
+recipe:"50ml whiskey, 25ml limão, açúcar"
 },
 {
-name: "Whiskey Sour",
-img: "https://source.unsplash.com/400x300/?whiskey-sour",
-recipe: "50ml whisky\n25ml limão\n15ml açúcar"
+name:"Campari Sour",
+img:"https://images.unsplash.com/photo-1582450871972-ab5ca641643d",
+recipe:"60ml Campari, 20ml limão, 20ml açúcar, clara de ovo"
 },
 {
-name: "Bloody Mary",
-img: "https://source.unsplash.com/400x300/?bloody-mary",
-recipe: "50ml vodka\nsuco tomate\ntemperos"
+name:"Bloody Mary",
+img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+recipe:"50ml vodka, suco tomate, temperos"
 },
 {
-name: "Cuba Libre",
-img: "https://source.unsplash.com/400x300/?cuba-libre",
-recipe: "50ml rum\ncoca cola\nlimão"
+name:"Cuba Libre",
+img:"https://images.unsplash.com/photo-1613145993487-c1f4b36a2a4c",
+recipe:"50ml rum, coca-cola, limão"
 },
 {
-name: "Espresso Martini",
-img: "https://source.unsplash.com/400x300/?espresso-martini",
-recipe: "50ml vodka\n30ml café\n20ml licor café"
+name:"Lagoa Azul",
+img:"https://images.unsplash.com/photo-1582450871972-ab5ca641643d",
+recipe:"50ml vodka, 30ml Curaçau Blue, 20ml limão"
+},
+{
+name:"Espresso Martini",
+img:"https://images.unsplash.com/photo-1582571352031-8c1c6e1c3b5f",
+recipe:"50ml vodka, café expresso, licor café"
+},
+{
+name:"Aperol Spritz",
+img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+recipe:"3 partes prosecco, 2 Aperol, 1 água com gás"
+},
+{
+name:"Moscow Mule",
+img:"https://images.unsplash.com/photo-1613145993487-c1f4b36a2a4c",
+recipe:"50ml vodka, limão, xarope gengibre, espuma"
 }
 ];
 
-let menu = [];
+let menu = JSON.parse(localStorage.getItem("menu")) || [];
 
-function renderDrinks(){
-    const container = document.getElementById("drinks");
+function renderDrinks(list){
+    const container = document.getElementById("drinksList");
     container.innerHTML = "";
 
-    drinks.forEach((drink, index)=>{
+    list.forEach(d => {
         container.innerHTML += `
         <div class="card">
-            <img src="${drink.img}">
+            <img src="${d.img}">
             <div class="card-content">
-                <h3>${drink.name}</h3>
-                <pre>${drink.recipe}</pre>
-                <button class="add" onclick="addToMenu(${index})">Adicionar ao Menu</button>
+                <h3>${d.name}</h3>
+                <p>${d.recipe}</p>
+                <button class="add" onclick="addToMenu('${d.name}')">Adicionar ao Menu</button>
             </div>
         </div>
         `;
@@ -186,42 +212,50 @@ function renderDrinks(){
 }
 
 function renderMenu(){
-    const container = document.getElementById("menu");
+    const container = document.getElementById("menuList");
     container.innerHTML = "";
 
-    menu.forEach((drink, index)=>{
+    menu.forEach(name => {
+        const drink = drinks.find(d => d.name === name);
         container.innerHTML += `
         <div class="card">
             <img src="${drink.img}">
             <div class="card-content">
                 <h3>${drink.name}</h3>
-                <pre>${drink.recipe}</pre>
-                <button class="remove" onclick="removeFromMenu(${index})">Remover</button>
+                <button class="add remove" onclick="removeFromMenu('${name}')">Remover</button>
             </div>
         </div>
         `;
     });
+
+    localStorage.setItem("menu", JSON.stringify(menu));
 }
 
-function addToMenu(index){
-    menu.push(drinks[index]);
-    renderMenu();
+function addToMenu(name){
+    if(!menu.includes(name)){
+        menu.push(name);
+        renderMenu();
+    }
 }
 
-function removeFromMenu(index){
-    menu.splice(index,1);
+function removeFromMenu(name){
+    menu = menu.filter(item => item !== name);
     renderMenu();
 }
 
 function showTab(tab){
-    document.getElementById("drinks").style.display = tab==="drinks" ? "block":"none";
-    document.getElementById("menu").style.display = tab==="menu" ? "block":"none";
-
-    document.querySelectorAll("nav button").forEach(btn=>btn.classList.remove("active"));
-    event.target.classList.add("active");
+    document.getElementById("drinksTab").style.display = tab==="drinks"?"block":"none";
+    document.getElementById("menuTab").style.display = tab==="menu"?"block":"none";
 }
 
-renderDrinks();
+function searchDrink(text){
+    const filtered = drinks.filter(d => d.name.toLowerCase().includes(text.toLowerCase()));
+    renderDrinks(filtered);
+}
+
+renderDrinks(drinks);
+renderMenu();
+
 </script>
 
 </body>
