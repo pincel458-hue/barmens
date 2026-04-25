@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barman Pro</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #000;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #222;
+}
+
+nav button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+nav button.active {
+    background: #ff9800;
+}
+
+.container {
+    padding: 10px;
+}
+
+.card {
+    background: #1e1e1e;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 10px;
+}
+
+button.add {
+    background: #4CAF50;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+button.remove {
+    background: red;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Barman Pro 🍸</header>
+
+<nav>
+    <button class="active" onclick="showTab('drinks')">Drinks</button>
+    <button onclick="showTab('menu')">Menu do Dia</button>
+</nav>
+
+<div id="drinks" class="container"></div>
+<div id="menu" class="container" style="display:none;"></div>
+
+<script>
+const drinks = [
+{
+name: "Caipirinha",
+img: "https://source.unsplash.com/400x300/?caipirinha",
+recipe: "50ml cachaça\n1 limão\n2 colheres açúcar\ngelo"
+},
+{
+name: "Mojito",
+img: "https://source.unsplash.com/400x300/?mojito",
+recipe: "50ml rum branco\nhortelã\n25ml limão\n2 colheres açúcar\nágua com gás"
+},
+{
+name: "Gin Tônica",
+img: "https://source.unsplash.com/400x300/?gin-tonic",
+recipe: "50ml gin\nágua tônica\nbotânicos"
+},
+{
+name: "Negroni",
+img: "https://source.unsplash.com/400x300/?negroni",
+recipe: "30ml gin\n30ml campari\n30ml vermute"
+},
+{
+name: "Old Fashioned",
+img: "https://source.unsplash.com/400x300/?old-fashioned-cocktail",
+recipe: "50ml whisky\n1 açúcar\n2 dashes bitters"
+},
+{
+name: "Dry Martini",
+img: "https://source.unsplash.com/400x300/?martini",
+recipe: "60ml gin\n10ml vermute seco"
+},
+{
+name: "Margarita",
+img: "https://source.unsplash.com/400x300/?margarita",
+recipe: "50ml tequila\n25ml limão\n20ml licor de laranja"
+},
+{
+name: "Sex on the Beach",
+img: "https://source.unsplash.com/400x300/?cocktail",
+recipe: "40ml vodka\n20ml licor pêssego\nsuco laranja\ngrenadine"
+},
+{
+name: "Piña Colada",
+img: "https://source.unsplash.com/400x300/?pina-colada",
+recipe: "50ml rum\n100ml abacaxi\n50ml leite coco"
+},
+{
+name: "Whiskey Sour",
+img: "https://source.unsplash.com/400x300/?whiskey-sour",
+recipe: "50ml whisky\n25ml limão\n15ml açúcar"
+},
+{
+name: "Bloody Mary",
+img: "https://source.unsplash.com/400x300/?bloody-mary",
+recipe: "50ml vodka\nsuco tomate\ntemperos"
+},
+{
+name: "Cuba Libre",
+img: "https://source.unsplash.com/400x300/?cuba-libre",
+recipe: "50ml rum\ncoca cola\nlimão"
+},
+{
+name: "Espresso Martini",
+img: "https://source.unsplash.com/400x300/?espresso-martini",
+recipe: "50ml vodka\n30ml café\n20ml licor café"
+}
+];
+
+let menu = [];
+
+function renderDrinks(){
+    const container = document.getElementById("drinks");
+    container.innerHTML = "";
+
+    drinks.forEach((drink, index)=>{
+        container.innerHTML += `
+        <div class="card">
+            <img src="${drink.img}">
+            <div class="card-content">
+                <h3>${drink.name}</h3>
+                <pre>${drink.recipe}</pre>
+                <button class="add" onclick="addToMenu(${index})">Adicionar ao Menu</button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function renderMenu(){
+    const container = document.getElementById("menu");
+    container.innerHTML = "";
+
+    menu.forEach((drink, index)=>{
+        container.innerHTML += `
+        <div class="card">
+            <img src="${drink.img}">
+            <div class="card-content">
+                <h3>${drink.name}</h3>
+                <pre>${drink.recipe}</pre>
+                <button class="remove" onclick="removeFromMenu(${index})">Remover</button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function addToMenu(index){
+    menu.push(drinks[index]);
+    renderMenu();
+}
+
+function removeFromMenu(index){
+    menu.splice(index,1);
+    renderMenu();
+}
+
+function showTab(tab){
+    document.getElementById("drinks").style.display = tab==="drinks" ? "block":"none";
+    document.getElementById("menu").style.display = tab==="menu" ? "block":"none";
+
+    document.querySelectorAll("nav button").forEach(btn=>btn.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+renderDrinks();
+</script>
+
+</body>
+</html>
